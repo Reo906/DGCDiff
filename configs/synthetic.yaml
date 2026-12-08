@@ -1,0 +1,95 @@
+experiment:
+  name: synthetic_dgcdiff
+  seed: 42
+task:
+  context_length: &context_length 4
+  horizon: &horizon 4
+runtime:
+  device: auto
+data:
+  train:
+    dataset:
+      target: data_processing.synthetic.SyntheticDataset
+      parameters: &dataset_parameters
+        data_path: data/synthetic
+        context_length: *context_length
+        horizon: *horizon
+        start_index: 0
+        end_index: 32
+        patch_size: 3
+        temporal_stride: 3
+        sigma: 0.3
+    loader:
+      batch_size: 4
+      shuffle: true
+      num_workers: 0
+  validation:
+    dataset:
+      target: data_processing.synthetic.SyntheticDataset
+      parameters:
+        <<: *dataset_parameters
+        start_index: 32
+        end_index: 44
+    loader:
+      batch_size: 4
+      shuffle: false
+      num_workers: 0
+  test:
+    dataset:
+      target: data_processing.synthetic.SyntheticDataset
+      parameters:
+        <<: *dataset_parameters
+        start_index: 44
+        end_index: 56
+    loader:
+      batch_size: 4
+      shuffle: false
+      num_workers: 0
+normalization:
+  mode: window
+  eps: 1.0e-06
+model:
+  target: models.model.DGCDiff
+  parameters:
+    h_dim: 16
+    u_dim: 8
+    hidden_dim: 16
+    diff_dim: 16
+    diff_steps: 4
+    graph_attn_dim: 8
+    time_hidden_dim: 8
+    clip_range: null
+objective:
+  parameters:
+    kld_weight: 0.5
+    rec_weight: 1.0
+optimizer:
+  target: torch.optim.Adam
+  parameters:
+    lr: 0.0002
+    weight_decay: 0.0001
+scheduler:
+  target: torch.optim.lr_scheduler.ReduceLROnPlateau
+  parameters:
+    mode: min
+    patience: 10
+    factor: 0.5
+    min_lr: 1.0e-05
+training:
+  epochs: 2
+  gradient_clipping: 1.0
+checkpoint:
+  directory: runs/synthetic_dgcdiff
+  resume_from: null
+evaluation:
+  checkpoint: runs/synthetic_dgcdiff/best.pth
+  split: test
+  num_samples: 4
+  sample_batch_size: 4
+  seed: 42
+  interval: 0.9
+  output_dir: runs/synthetic_dgcdiff/evaluation
+  visualization:
+    num_windows: 5
+    node_indices: [0]
+    channel_indices: [0]
