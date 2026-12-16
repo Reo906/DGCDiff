@@ -24,6 +24,25 @@ DGCDiff was originally developed for probabilistic slope displacement forecastin
 
 Reona Nakagawa, Antoinette Tordesillas, and Yuansan Liu. Dynamic Graph-Conditioned Diffusion for Probabilistic Spatiotemporal Slope Displacement Forecasting. Australasian Joint Conference on Artificial Intelligence (AJCAI 2026), Lecture Notes in Computer Science, vol. 17354, pp. 96–107, Springer, 2027. DOI: 10.1007/978-981-92-8964-6_8
 
+### Experimental Results
+
+DGCDiff is evaluated on SSR-XT, a slope displacement dataset containing ground-based radar measurements from six monitored regions at an active mine. Models are trained on five regions and tested on a held-out region with entirely unseen monitoring nodes, assessing spatial generalization to previously unseen slope failure events.
+
+The forecasting task uses 100 historical time steps to predict the subsequent 10 steps. Results are reported as mean ± standard deviation across five random seeds.
+
+| Model | MAE ↓ | RMSE ↓ | CRPS ↓ | WIS ↓ | Energy ↓ | Variogram ↓ | CE90 ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DCRNN | **0.424 ± 0.009** | **0.489 ± 0.009** | — | — | — | — | — |
+| D2STGNN | 0.563 ± 0.018 | 0.649 ± 0.020 | — | — | — | — | — |
+| DiffSTG | 0.929 ± 0.037 | 1.092 ± 0.038 | 0.746 ± 0.028 | 0.614 ± 0.024 | 2.325 ± 0.089 | 0.0179 ± 0.0005 | **0.360 ± 0.010** |
+| TimeGrad | 0.987 ± 0.022 | 1.155 ± 0.022 | 0.830 ± 0.019 | 0.715 ± 0.016 | 2.543 ± 0.052 | 0.0123 ± 0.0002 | 0.464 ± 0.020 |
+| StochDiff | 0.793 ± 0.002 | 0.936 ± 0.004 | 0.660 ± 0.003 | 0.560 ± 0.009 | 2.065 ± 0.016 | 0.0095 ± 0.0013 | 0.517 ± 0.041 |
+| **DGCDiff** | 0.435 ± 0.042 | 0.512 ± 0.039 | **0.468 ± 0.034** | **0.398 ± 0.027** | **1.204 ± 0.105** | **0.0063 ± 0.0004** | 0.385 ± 0.056 |
+
+DGCDiff achieves a **29.1% reduction in CRPS** and a **41.7% reduction in Energy Score** compared with the best-performing probabilistic baseline, while maintaining competitive point forecasting accuracy against deterministic models.
+
+Results are from the extended experimental evaluation of the original AJCAI study.
+
 ## Setup
 
 Use Python 3.11 or later. Run the following command from the repository root:
