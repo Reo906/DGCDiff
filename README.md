@@ -22,7 +22,7 @@ DGCDiff was originally developed for probabilistic slope displacement forecastin
 
 **Associated paper**
 
-Reona Nakagawa, Antoinette Tordesillas, and Yuansan Liu. *Dynamic Graph-Conditioned Diffusion for Probabilistic Spatiotemporal Slope Displacement Forecasting*. Australasian Joint Conference on Artificial Intelligence (AJCAI 2026), Springer, forthcoming.
+Reona Nakagawa, Antoinette Tordesillas, and Yuansan Liu. Dynamic Graph-Conditioned Diffusion for Probabilistic Spatiotemporal Slope Displacement Forecasting. Australasian Joint Conference on Artificial Intelligence (AJCAI 2026), Lecture Notes in Computer Science, vol. 17354, pp. 96–107, Springer, 2027. DOI: 10.1007/978-981-92-8964-6_8
 
 ## Setup
 
